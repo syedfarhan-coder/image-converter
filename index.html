@@ -2,340 +2,1241 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Image Converter Pro</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image Converter Pro — V3</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
-.container{max-width:1050px;margin:auto;padding:24px}
-header{text-align:center;padding:28px 10px 18px}
-h1{margin:0;font-size:34px}.sub{color:#667085;margin:10px 0 0}
-.card{background:white;border-radius:20px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.07);margin:18px 0}
-.drop{border:2px dashed #b8c2d1;border-radius:18px;padding:38px 20px;text-align:center;cursor:pointer}
-.drop:hover{border-color:#5b67f1;background:#fafaff}.icon{font-size:45px}
-input[type=file]{display:none}
-.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:20px}
-label{font-size:13px;font-weight:bold;color:#475467}select,input[type=number],button{width:100%;padding:12px;border:1px solid #d0d5dd;border-radius:10px;background:white;font-size:15px}
-button{background:#5b67f1;color:white;border:0;font-weight:bold;cursor:pointer}button:hover{opacity:.9}
-.secondary{background:#eef0ff;color:#4b55c7}.danger{background:#fee4e2;color:#b42318}
-.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px}
-#files{margin-top:18px}.item{display:flex;align-items:center;gap:14px;border:1px solid #eaecf0;padding:12px;border-radius:12px;margin:9px 0}
-.thumb{width:60px;height:60px;object-fit:cover;border-radius:8px;background:#eee}.name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.small{font-size:12px;color:#667085}.status{text-align:center;margin-top:12px;color:#475467}
-footer{text-align:center;color:#667085;font-size:13px;padding:25px}
-@media(max-width:600px){.container{padding:14px}h1{font-size:28px}.card{padding:17px}}
+*{
+box-sizing:border-box
+}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f4f6fb;
+color:#172033
+}
+
+.wrap{
+max-width:1100px;
+margin:auto;
+padding:18px
+}
+
+.hero{
+text-align:center;
+padding:28px 8px 15px
+}
+
+.logo{
+font-size:46px
+}
+
+.hero h1{
+margin:5px 0;
+font-size:34px
+}
+
+.hero p{
+color:#667085
+}
+
+.card{
+background:#fff;
+border-radius:20px;
+padding:22px;
+margin:16px 0;
+box-shadow:0 8px 28px #0000000d
+}
+
+.drop{
+border:2px dashed #b8c2d1;
+border-radius:18px;
+padding:35px 15px;
+text-align:center;
+cursor:pointer
+}
+
+.drop:hover{
+background:#fafaff
+}
+
+.drop button,
+.primary{
+background:#5865f2;
+color:#fff;
+border:0
+}
+
+button,
+select,
+input{
+font:inherit;
+border-radius:10px;
+padding:11px 13px;
+border:1px solid #d0d5dd;
+background:#fff
+}
+
+button{
+cursor:pointer;
+font-weight:700
+}
+
+.drop button{
+padding:12px 20px
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:12px;
+margin-top:18px
+}
+
+label{
+display:block;
+font-size:13px;
+font-weight:bold;
+color:#475467;
+margin-bottom:6px
+}
+
+.actions{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:10px;
+margin-top:18px
+}
+
+.secondary{
+background:#eef0ff;
+color:#4d58c9;
+border:0
+}
+
+.clear{
+background:#fee4e2;
+color:#b42318;
+border:0
+}
+
+.file{
+display:flex;
+align-items:center;
+gap:12px;
+border:1px solid #eaecf0;
+border-radius:13px;
+padding:10px;
+margin:9px 0
+}
+
+.thumb{
+width:58px;
+height:58px;
+object-fit:cover;
+border-radius:9px
+}
+
+.fname{
+flex:1;
+min-width:0
+}
+
+.fname b{
+display:block;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis
+}
+
+.meta{
+font-size:12px;
+color:#667085;
+margin-top:4px
+}
+
+.remove{
+padding:7px 10px;
+background:#fee4e2;
+color:#b42318;
+border:0
+}
+
+.status{
+text-align:center;
+color:#475467;
+margin-top:12px;
+min-height:20px
+}
+
+.note{
+font-size:12px;
+color:#667085
+}
+
+.badge{
+display:inline-block;
+padding:5px 9px;
+border-radius:99px;
+background:#eef0ff;
+color:#4d58c9;
+font-size:12px;
+font-weight:bold
+}
+
+footer{
+text-align:center;
+color:#667085;
+padding:20px;
+font-size:13px
+}
+
+@media(max-width:600px){
+.wrap{
+padding:10px
+}
+
+.hero h1{
+font-size:28px
+}
+
+.card{
+padding:16px
+}
+}
 </style>
 </head>
-<body>
-<div class="container">
 
-<header>
-<h1>🖼️ Image Converter Pro</h1>
-<p class="sub">Convert, compress, resize and download your images — directly in your browser.</p>
-</header>
+<body>
+
+<div class="wrap">
+
+<section class="hero">
+
+<div class="logo">🖼️</div>
+
+<h1>Image Converter Pro</h1>
+
+<p>
+Convert • Compress • Resize • PDF • ZIP —
+all in your browser
+</p>
+
+<span class="badge">Version 3</span>
+
+</section>
 
 <div class="card">
+
 <div class="drop" id="drop">
-<div class="icon">📤</div>
-<h2>Choose Images</h2>
-<p>JPG, PNG, WEBP, GIF and other browser-supported images</p>
-<button type="button" onclick="fileInput.click()">Select Images</button>
-<input id="fileInput" type="file" accept="image/*" multiple>
+
+<div style="font-size:42px">📤</div>
+
+<h2>Drop your images here</h2>
+
+<p>
+or select multiple JPG, PNG, WEBP and other supported images
+</p>
+
+<button type="button" onclick="fileInput.click()">
+Select Images
+</button>
+
+<input
+id="fileInput"
+type="file"
+accept="image/*"
+multiple
+>
+
 </div>
 
-<div id="files"></div>
+<div id="list"></div>
 
-<div class="controls">
+<div class="grid">
+
 <div>
-<label>Convert To</label>
+
+<label>Convert to</label>
+
 <select id="format">
+
 <option value="image/jpeg">JPG</option>
+
 <option value="image/png">PNG</option>
+
 <option value="image/webp">WEBP</option>
+
 </select>
+
 </div>
 
 <div>
-<label>Quality (JPG/WEBP)</label>
-<input id="quality" type="number" min="10" max="100" value="85">
+
+<label>Quality</label>
+
+<select id="quality">
+
+<option value="0.95">
+95% — High
+</option>
+
+<option value="0.85" selected>
+85% — Recommended
+</option>
+
+<option value="0.70">
+70% — Smaller
+</option>
+
+<option value="0.50">
+50% — Small
+</option>
+
+</select>
+
 </div>
 
 <div>
-<label>Resize Width (optional)</label>
-<input id="width" type="number" min="1" placeholder="Original">
+
+<label>Max width (optional)</label>
+
+<input
+id="maxw"
+type="number"
+min="1"
+placeholder="Original"
+>
+
 </div>
 
 <div>
-<label>Resize Height (optional)</label>
-<input id="height" type="number" min="1" placeholder="Auto">
+
+<label>Max height (optional)</label>
+
+<input
+id="maxh"
+type="number"
+min="1"
+placeholder="Original"
+>
+
 </div>
+
 </div>
 
 <div class="actions">
-<button onclick="convertAll()">Convert & Download</button>
-<button class="secondary" onclick="downloadAllZip()" id="zipBtn" disabled>Download All (ZIP)</button>
-<button class="danger" onclick="clearAll()">Clear</button>
+
+<button
+class="primary"
+onclick="convertAll()"
+>
+Convert & Download
+</button>
+
+<button
+class="secondary"
+onclick="makeZip()"
+id="zip"
+>
+📦 Download ZIP
+</button>
+
+<button
+class="secondary"
+onclick="makePDF()"
+>
+📄 Create PDF
+</button>
+
+<button
+class="clear"
+onclick="clearAll()"
+>
+Clear All
+</button>
+
 </div>
 
 <div class="status" id="status"></div>
+
 </div>
 
 <div class="card">
-<h2>📄 Image → PDF</h2>
-<p class="small">Select images above, then create one PDF containing all selected images.</p>
-<button onclick="makePDF()">Create & Download PDF</button>
+
+<h2>✨ Version 3</h2>
+
+<p>
+Multiple files, format conversion, quality compression,
+proportional resizing, ZIP packaging and multi-page PDF creation.
+</p>
+
+<p class="note">
+Privacy: images are processed locally in your browser.
+Nothing is uploaded to a server.
+</p>
+
 </div>
 
-<div class="card">
-<h2>✨ Features</h2>
-<p>✔ Multiple image conversion &nbsp; ✔ JPG / PNG / WEBP &nbsp; ✔ Compression &nbsp; ✔ Resize &nbsp; ✔ Image to PDF</p>
-<p class="small">Your images are processed locally in your browser and are not uploaded to a server.</p>
-</div>
+<footer>
+Image Converter Pro • Version 3
+</footer>
 
-<footer>Image Converter Pro • Version 2</footer>
 </div>
-
 <script>
-const fileInput=document.getElementById('fileInput'),
-drop=document.getElementById('drop');
 
-let selected=[],converted=[];
+const fileInput=document.getElementById('fileInput');
+const drop=document.getElementById('drop');
+const list=document.getElementById('list');
+const status=document.getElementById('status');
 
-fileInput.addEventListener('change',e=>{
-addFiles([...e.target.files])
-});
+let files=[];
+let results=[];
 
-drop.addEventListener('dragover',e=>{
+fileInput.onchange=e=>{
+files=[...files,...e.target.files.filter(f=>f.type.startsWith('image/'))];
+render();
+};
+
+drop.ondragover=e=>{
 e.preventDefault();
-drop.style.background='#fafaff'
-});
+drop.style.background='#fafaff';
+};
 
-drop.addEventListener('dragleave',()=>{
-drop.style.background=''
-});
+drop.ondragleave=()=>{
+drop.style.background='';
+};
 
-drop.addEventListener('drop',e=>{
+drop.ondrop=e=>{
 e.preventDefault();
 drop.style.background='';
-addFiles([...e.dataTransfer.files])
-});
+files=[
+...files,
+...e.dataTransfer.files.filter(f=>f.type.startsWith('image/'))
+];
+render();
+};
 
-function addFiles(files){
-selected=[...selected,...files.filter(f=>f.type.startsWith('image/'))];
-renderFiles();
-}
+function render(){
 
-function renderFiles(){
-const box=document.getElementById('files');
-box.innerHTML='';
+list.innerHTML='';
 
-selected.forEach((f,i)=>{
+files.forEach((f,i)=>{
+
 const url=URL.createObjectURL(f);
 
-box.innerHTML+=`
-<div class="item">
+const el=document.createElement('div');
+
+el.className='file';
+
+el.innerHTML=`
 <img class="thumb" src="${url}">
-<div class="name">
-<b>${escapeHtml(f.name)}</b>
-<div class="small">${(f.size/1024).toFixed(1)} KB</div>
+
+<div class="fname">
+<b>${esc(f.name)}</b>
+
+<div class="meta">
+${fmt(f.size)}
 </div>
-<button class="danger" style="width:auto;padding:8px 12px" onclick="removeFile(${i})">
+</div>
+
+<button
+class="remove"
+onclick="removeFile(${i})"
+>
 Remove
 </button>
-</div>`;
+`;
+
+list.appendChild(el);
+
 });
 
-document.getElementById('zipBtn').disabled=converted.length===0;
 }
 
 function removeFile(i){
-selected.splice(i,1);
-renderFiles()
+
+files.splice(i,1);
+
+render();
+
 }
 
 function clearAll(){
-selected=[];
-converted=[];
-renderFiles();
-document.getElementById('status').textContent=''
+
+files=[];
+results=[];
+
+render();
+
+status.textContent='';
+
 }
 
-function escapeHtml(s){
+function esc(s){
+
 return s.replace(/[&<>"']/g,m=>({
+
 '&':'&amp;',
 '<':'&lt;',
 '>':'&gt;',
 '"':'&quot;',
 "'":'&#39;'
-}[m]))
+
+}[m]));
+
 }
 
-function loadImage(file){
-return new Promise((res,rej)=>{
+function fmt(n){
+
+return n<1024
+?(n+' B')
+:(n<1048576
+?(n/1024).toFixed(1)+' KB'
+:(n/1048576).toFixed(2)+' MB');
+
+}
+
+function readImage(file){
+
+return new Promise((resolve,reject)=>{
+
 const im=new Image();
 
-im.onload=()=>res(im);
-im.onerror=rej;
-im.src=URL.createObjectURL(file)
-})
+const u=URL.createObjectURL(file);
+
+im.onload=()=>{
+
+URL.revokeObjectURL(u);
+
+resolve(im);
+
+};
+
+im.onerror=reject;
+
+im.src=u;
+
+});
+
 }
 
-async function convertFile(file){
+function targetSize(w,h){
 
-const im=await loadImage(file);
+let mw=
+parseInt(document.getElementById('maxw').value)
+||w;
 
-let w=parseInt(document.getElementById('width').value)||im.naturalWidth;
+let mh=
+parseInt(document.getElementById('maxh').value)
+||h;
 
-let h=parseInt(document.getElementById('height').value)||
-Math.round(im.naturalHeight*(w/im.naturalWidth));
+const scale=
+Math.min(1,mw/w,mh/h);
 
-if(document.getElementById('height').value &&
-!document.getElementById('width').value){
+return [
 
-h=parseInt(document.getElementById('height').value);
+Math.max(1,Math.round(w*scale)),
 
-w=Math.round(im.naturalWidth*(h/im.naturalHeight));
+Math.max(1,Math.round(h*scale))
+
+];
+
 }
+
+async function convertOne(file){
+
+const im=await readImage(file);
+
+const [w,h]=targetSize(
+im.naturalWidth,
+im.naturalHeight
+);
 
 const c=document.createElement('canvas');
 
 c.width=w;
 c.height=h;
 
-c.getContext('2d').drawImage(im,0,0,w,h);
+const ctx=c.getContext('2d');
 
-const type=document.getElementById('format').value;
+const type=
+document.getElementById('format').value;
 
-const q=Number(document.getElementById('quality').value)/100;
+if(type==='image/jpeg'){
 
-const blob=await new Promise(r=>
-c.toBlob(
-r,
-type,
-type==='image/png'?undefined:q
-)
+ctx.fillStyle='#fff';
+
+ctx.fillRect(0,0,w,h);
+
+}
+
+ctx.drawImage(im,0,0,w,h);
+
+const q=
+parseFloat(
+document.getElementById('quality').value
 );
 
+const blob=await new Promise(resolve=>
+
+c.toBlob(
+resolve,
+type,
+type==='image/png'
+?undefined
+:q
+)
+
+);
+
+const ext=
+type==='image/jpeg'
+?'jpg'
+:type==='image/png'
+?'png'
+:'webp';
+
 return {
-blob,
-name:file.name.replace(/\.[^.]+$/,'')+'.'+
-({
-'image/jpeg':'jpg',
-'image/png':'png',
-'image/webp':'webp'
-}[type])
+
+blob:blob,
+
+name:
+file.name.replace(/\.[^.]+$/,'')
++'.'+ext
+
 };
+
 }
 
 async function convertAll(){
 
-if(!selected.length){
+if(!files.length){
+
 alert('Please select images first.');
-return
-}
 
-converted=[];
-
-document.getElementById('status').textContent='Converting...';
-
-for(const f of selected){
-
-converted.push(await convertFile(f));
+return;
 
 }
 
-converted.forEach(x=>{
-downloadBlob(x.blob,x.name)
+results=[];
+
+status.textContent='Converting...';
+
+for(const f of files){
+
+results.push(
+await convertOne(f)
+);
+
+}
+
+results.forEach(x=>{
+
+save(
+x.blob,
+x.name
+);
+
 });
 
-document.getElementById('status').textContent=
-`Done! ${converted.length} image(s) converted and downloaded.`;
+status.textContent=
+`Done! ${results.length} image(s) converted.`;
 
-document.getElementById('zipBtn').disabled=false;
 }
 
-function downloadBlob(blob,name){
+function save(blob,name){
 
 const a=document.createElement('a');
 
-a.href=URL.createObjectURL(blob);
+a.href=
+URL.createObjectURL(blob);
 
 a.download=name;
 
 a.click();
 
 setTimeout(()=>{
-URL.revokeObjectURL(a.href)
-},1000)
+
+URL.revokeObjectURL(a.href);
+
+},1500);
+
 }
 
-async function downloadAllZip(){
+/* ZIP FUNCTION */
 
-if(!converted.length)return;
+function crc32(bytes){
 
-alert(
-'ZIP download needs a ZIP library. Individual converted files are already available from Convert & Download.'
+let table=crc32.table;
+
+if(!table){
+
+table=[];
+
+for(let n=0;n<256;n++){
+
+let c=n;
+
+for(let k=0;k<8;k++){
+
+c=(c&1)
+?(0xedb88320^(c>>>1))
+:(c>>>1);
+
+}
+
+table[n]=c>>>0;
+
+}
+
+crc32.table=table;
+
+}
+
+let c=0xffffffff;
+
+for(const b of bytes){
+
+c=
+table[(c^b)&255]
+^(c>>>8);
+
+}
+
+return (c^0xffffffff)>>>0;
+
+}
+
+function u16(n){
+
+return [
+n&255,
+(n>>>8)&255
+];
+
+}
+
+function u32(n){
+
+return [
+n&255,
+(n>>>8)&255,
+(n>>>16)&255,
+(n>>>24)&255
+];
+
+}
+
+async function makeZip(){
+
+if(!results.length){
+
+await convertAll();
+
+if(!results.length)return;
+
+}
+
+status.textContent='Creating ZIP...';
+
+const chunks=[];
+const central=[];
+
+let offset=0;
+
+const enc=new TextEncoder();
+
+for(const x of results){
+
+const data=
+new Uint8Array(
+await x.blob.arrayBuffer()
+);
+
+const name=
+enc.encode(x.name);
+
+const crc=
+crc32(data);
+
+const local=
+new Uint8Array([
+
+80,75,3,4,
+
+20,0,
+0,0,
+0,0,
+0,0,
+
+...u32(crc),
+
+...u32(data.length),
+
+...u32(data.length),
+
+...u16(name.length),
+
+0,0,
+
+...name,
+
+...data
+
+]);
+
+chunks.push(local);
+
+central.push({
+
+name:name,
+data:data,
+crc:crc,
+offset:offset
+
+});
+
+offset+=local.length;
+
+}
+
+let centralBytes=[];
+
+for(const x of central){
+
+centralBytes.push(
+
+new Uint8Array([
+
+80,75,1,2,
+
+20,0,
+20,0,
+
+0,0,
+0,0,
+0,0,
+
+...u32(x.crc),
+
+...u32(x.data.length),
+
+...u32(x.data.length),
+
+...u16(x.name.length),
+
+0,0,
+
+0,0,
+0,0,
+
+0,0,
+0,0,
+
+...u32(x.offset),
+
+...x.name
+
+])
+
 );
 
 }
 
+const centralSize=
+centralBytes.reduce(
+(a,b)=>a+b.length,
+0
+);
+
+const end=new Uint8Array([
+
+80,75,5,6,
+
+0,0,
+0,0,
+
+...u16(results.length),
+
+...u16(results.length),
+
+...u32(centralSize),
+
+...u32(offset),
+
+0,0
+
+]);
+
+const blob=new Blob(
+
+[
+...chunks,
+...centralBytes,
+end
+],
+
+{
+type:'application/zip'
+}
+
+);
+
+save(
+blob,
+'image-converter-files.zip'
+);
+
+status.textContent='ZIP ready!';
+
+}
+ /* PDF FUNCTION */
+
 async function makePDF(){
 
-if(!selected.length){
+if(!files.length){
+
 alert('Please select images first.');
-return
-}
 
-const imgs=[];
-
-for(const f of selected){
-imgs.push(await loadImage(f))
-}
-
-const w=window.open('','_blank');
-
-w.document.write(`
-<html>
-<head>
-<title>Images to PDF</title>
-
-<style>
-img{
-max-width:100%;
-display:block;
-margin:auto;
-page-break-after:always
-}
-
-@media print{
-img{
-max-height:95vh
-}
-}
-</style>
-
-</head>
-
-<body>
-`);
-
-for(const im of imgs){
-
-w.document.write(`<img src="${im.src}">`);
+return;
 
 }
 
-w.document.write(`
-<script>
-window.onload=()=>window.print()
-<\/script>
-</body>
-</html>
-`);
+status.textContent='Creating PDF...';
 
-w.document.close();
+const pages=[];
+
+for(const f of files){
+
+const im=await readImage(f);
+
+const c=document.createElement('canvas');
+
+const max=1200;
+
+const scale=
+Math.min(
+1,
+max/im.naturalWidth,
+max/im.naturalHeight
+);
+
+c.width=
+Math.round(im.naturalWidth*scale);
+
+c.height=
+Math.round(im.naturalHeight*scale);
+
+const ctx=c.getContext('2d');
+
+ctx.fillStyle='#fff';
+
+ctx.fillRect(
+0,
+0,
+c.width,
+c.height
+);
+
+ctx.drawImage(
+im,
+0,
+0,
+c.width,
+c.height
+);
+
+const b=await new Promise(resolve=>
+
+c.toBlob(
+resolve,
+'image/jpeg',
+0.88
+)
+
+);
+
+pages.push({
+
+data:
+new Uint8Array(
+await b.arrayBuffer()
+),
+
+w:c.width,
+
+h:c.height
+
+});
 
 }
+
+const enc=new TextEncoder();
+
+const objs=[];
+
+function add(s){
+
+objs.push(enc.encode(s));
+
+return objs.length;
+
+}
+
+const pageIds=[];
+const imgIds=[];
+
+pages.forEach((p,i)=>{
+
+const img=add(
+
+`<<
+/Type /XObject
+/Subtype /Image
+/Width ${p.w}
+/Height ${p.h}
+/ColorSpace /DeviceRGB
+/BitsPerComponent 8
+/Filter /DCTDecode
+/Length ${p.data.length}
+>>
+stream
+`
+
+);
+
+objs[img-1]=concat(
+
+objs[img-1],
+
+p.data,
+
+enc.encode('\nendstream')
+
+);
+
+imgIds.push(img);
+
+pageIds.push(null);
+
+});
+
+const pagesObj=
+add('PAGES_PLACEHOLDER');
+
+const catalog=
+add(
+`<<
+/Type /Catalog
+/Pages ${pagesObj} 0 R
+>>`
+);
+
+pages.forEach((p,i)=>{
+
+const pageHeight=
+Math.min(
+842,
+595*p.h/p.w
+);
+
+const content=
+enc.encode(
+
+`q
+595 0 0 ${pageHeight} 0 0 cm
+/Im${i+1} Do
+Q
+`
+
+);
+
+const cid=
+add(
+`<<
+/Length ${content.length}
+>>
+stream
+`
+);
+
+objs[cid-1]=concat(
+
+objs[cid-1],
+
+content,
+
+enc.encode(
+'endstream'
+)
+
+);
+
+const pid=
+add(
+
+`<<
+/Type /Page
+/Parent ${pagesObj} 0 R
+/MediaBox [0 0 595 842]
+/Resources <<
+/XObject <<
+/Im${i+1} ${imgIds[i]} 0 R
+>>
+>>
+/Contents ${cid} 0 R
+>>`
+
+);
+
+pageIds[i]=pid;
+
+});
+
+objs[pagesObj-1]=enc.encode(
+
+`<<
+/Type /Pages
+/Kids [
+${pageIds.map(x=>x+' 0 R').join(' ')}
+]
+/Count ${pages.length}
+>>`
+
+);
+
+let out=enc.encode(
+
+'%PDF-1.4\n%\xFF\xFF\xFF\xFF\n'
+
+);
+
+const offsets=[0];
+
+for(let i=0;i<objs.length;i++){
+
+offsets[i+1]=out.length;
+
+out=concat(
+
+out,
+
+enc.encode(
+`${i+1} 0 obj\n`
+),
+
+objs[i],
+
+enc.encode(
+'\nendobj\n'
+)
+
+);
+
+}
+
+const xref=out.length;
+
+out=concat(
+
+out,
+
+enc.encode(
+
+`xref
+0 ${objs.length+1}
+0000000000 65535 f 
+`
+
+)
+
+);
+
+for(let i=1;i<offsets.length;i++){
+
+out=concat(
+
+out,
+
+enc.encode(
+
+String(
+offsets[i]
+)
+.padStart(10,'0')
++' 00000 n \n'
+
+)
+
+);
+
+}
+
+out=concat(
+
+out,
+
+enc.encode(
+
+`trailer
+<<
+/Size ${objs.length+1}
+/Root ${catalog} 0 R
+>>
+startxref
+${xref}
+%%EOF`
+
+)
+
+);
+
+save(
+
+new Blob(
+[out],
+{type:'application/pdf'}
+),
+
+'images.pdf'
+
+);
+
+status.textContent='PDF ready!';
+
+}
+
+
+/* HELPER */
+
+function concat(...arrs){
+
+let n=
+arrs.reduce(
+(s,a)=>s+a.length,
+0
+);
+
+let o=
+new Uint8Array(n);
+
+let p=0;
+
+for(const a of arrs){
+
+o.set(a,p);
+
+p+=a.length;
+
+}
+
+return o;
+
+}
+
 </script>
 
 </body>
- </html>
+</html>
