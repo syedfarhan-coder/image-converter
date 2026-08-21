@@ -395,7 +395,7 @@ let files=[];
 let results=[];
 
 fileInput.onchange=e=>{
-files=[...files,...e.target.files.filter(f=>f.type.startsWith('image/'))];
+files=[...files,...[...e.target.files].filter(f=>f.type.startsWith('image/'))];
 render();
 };
 
